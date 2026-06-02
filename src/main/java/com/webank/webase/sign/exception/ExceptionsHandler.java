@@ -24,6 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -89,6 +90,22 @@ public class ExceptionsHandler {
         return bre;
     }
 
+    /**
+     * parameter exception:MissingServletRequestParameterException
+     */
+    @ResponseBody
+    @ExceptionHandler(value = MissingServletRequestParameterException.class)
+    @ResponseStatus(value = HttpStatus.BAD_REQUEST)
+    public BaseRspVo missingServletRequestParameterExceptionHandler(
+            MissingServletRequestParameterException ex) {
+        log.warn("catch MissingServletRequestParameterException", ex);
+
+        CodeMessageEnums cme = CodeMessageEnums.PARAM_EXCEPTION;
+        cme.setMessage(ex.getMessage());
+        BaseRspVo bre = new BaseRspVo(cme);
+        log.warn("MissingServletRequestParameterException return:{}", JsonUtils.toJSONString(bre));
+        return bre;
+    }
 
     /**
      * exceptionHandler.
